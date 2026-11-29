@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike Chirico</title>
+<meta name="description" content="Geospatial data scientist: satellite imagery, machine learning and data pipelines.">
+<meta property="og:title" content="Mike Chirico">
+<meta property="og:description" content="Geospatial data scientist: satellite imagery, machine learning and data pipelines.">
+<meta property="og:image" content="https://mikechirico.github.io/img/haiti.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --text: #1c1d1f;
+    --muted: #5d6168;
+    --line: #e4e2dc;
+    --accent: #0b6e8a;
+    --tag-bg: #eef4f6;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141517; --surface: #1c1e21; --text: #ececec; --muted: #a2a7ae;
+      --line: #2e3136; --accent: #5ec2de; --tag-bg: #1f2c31;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141517; --surface: #1c1e21; --text: #ececec; --muted: #a2a7ae;
+    --line: #2e3136; --accent: #5ec2de; --tag-bg: #1f2c31;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  nav .name { font-weight: 700; text-decoration: none; color: var(--text); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); text-decoration: none; font-weight: 500; }
+  nav ul a:hover { color: var(--text); }
+  header.hero { padding: 56px 0 48px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.02em; max-width: 18ch; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin: 0 0 24px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--line); color: var(--text); background: var(--surface);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin: 0 0 24px; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+  }
+  .card img { width: 100%; aspect-ratio: 40 / 21; object-fit: cover; display: block; background: var(--line); }
+  .card .noimg {
+    aspect-ratio: 40 / 21; display: grid; place-items: center; font-size: 3.5rem;
+    background: var(--tag-bg); color: var(--accent);
+  }
+  .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .card .meta { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+  .card p { margin: 0 0 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .tags li { background: var(--tag-bg); color: var(--accent); font-size: .78rem; font-weight: 500; padding: 3px 9px; border-radius: 99px; }
+  .links { margin-top: auto; display: flex; gap: 16px; font-weight: 600; font-size: .95rem; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .links span { color: var(--muted); font-weight: 500; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skills h3 { font-size: 1rem; margin: 0 0 6px; }
+  .skills p { margin: 0; color: var(--muted); }
+  .about { max-width: 68ch; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  @media (max-width: 560px) {
+    nav ul { gap: 12px; font-size: .9rem; }
+    header.hero { padding: 32px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="name" href="#">Mike Chirico</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Mapping what other data sources miss, from satellite imagery.</h1>
+    <p>I'm a geographer and data scientist finishing an M.S. at George Washington University. I build
+      pipelines that turn free satellite imagery into datasets you can check: ship counts at ports with
+      no tracking data, and oil and gas facilities that aren't in any public inventory.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See projects</a>
+      <a class="btn" href="Michael_Chirico_Resume.pdf">Résumé</a>
+      <a class="btn" href="https://www.linkedin.com/in/mike-chirico/">LinkedIn</a>
+      <a class="btn" href="https://github.com/MikeChirico">GitHub</a>
+    </div>
+  </header>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <div class="grid">
+
+      <article class="card">
+        <a href="https://mikechirico.github.io/haiti-port-watch/"><img src="img/haiti.jpg" alt="Sentinel-2 image of a Haitian port with detected vessels outlined"></a>
+        <div class="body">
+          <h3>Haiti Port Watch</h3>
+          <p class="meta">2026</p>
+          <p>Haiti imports about 80% of its food, yet it has no usable ship-tracking data. I counted
+            cargo ships at its three main ports on every clear Sentinel-2 pass over five years. The project
+            pairs an open-water detector with a pier "water-flip" detector I built. Checked against
+            a manual review of 56 passes, its counts reached a correlation of 0.95 (precision 0.85, recall 0.78).</p>
+          <ul class="tags"><li>Sentinel-2</li><li>PyTorch</li><li>Rasterio</li><li>Leaflet</li><li>Data storytelling</li></ul>
+          <div class="links">
+            <a href="https://mikechirico.github.io/haiti-port-watch/">Read the story</a>
+            <a href="https://mikechirico.github.io/haiti-port-watch/dashboard.html">Dashboard</a>
+            <a href="https://github.com/MikeChirico/haiti-port-watch">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a href="https://github.com/MikeChirico/China-Methane-Infrastructure-Mapping"><img src="img/methane.jpg" alt="Satellite image of an industrial facility with detected storage tanks outlined"></a>
+        <div class="body">
+          <h3>China Methane Infrastructure Mapping</h3>
+          <p class="meta">Environmental Defense Fund · Methane Mapping Intern, 2026</p>
+          <p>China publishes no public inventory of its oil and gas infrastructure, so MethaneSAT
+            emissions there could not be traced to facilities. I built a dataset of more than 15,000
+            facilities from OpenStreetMap across 12 MethaneSAT scenes. I then trained a tank detector
+            on Airbus imagery and used it to find 3,390 new tanks in the Ordos basin.</p>
+          <ul class="tags"><li>Object detection</li><li>OpenStreetMap</li><li>GeoPandas</li><li>Remote sensing</li></ul>
+          <div class="links">
+            <a href="https://github.com/MikeChirico/China-Methane-Infrastructure-Mapping">Code &amp; report</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="img/review.jpg" alt="Labeling tool showing a satellite image chip with detection boxes">
+        <div class="body">
+          <h3>Imagery review &amp; labeling tool</h3>
+          <p class="meta">In progress · open source soon</p>
+          <p>A desktop app for reviewing model detections on satellite imagery. You can accept, reject,
+            redraw or add boxes, and corrections are saved in a format training scripts can use.
+            An optional add-on retrains a YOLO model on your reviewed labels.
+            I used it to validate the Haiti Port Watch counts.</p>
+          <ul class="tags"><li>Python</li><li>Tkinter</li><li>YOLOv8</li><li>pytest</li></ul>
+          <div class="links"><span>Repository coming soon</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="noimg" aria-hidden="true">♞</div>
+        <div class="body">
+          <h3>Chess Trainer</h3>
+          <p class="meta">Personal project · Flask web app</p>
+          <p>Pulls a player's chess.com games and analyses every move with Stockfish. It compares the
+            player's skill areas to opponents of the same rating, using a regression to adjust for
+            rating gaps, and builds a training routine around the weakest areas.</p>
+          <ul class="tags"><li>Flask</li><li>JavaScript</li><li>Stockfish</li><li>Statistics</li></ul>
+          <div class="links"><span>Code available on request</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Remote sensing</h3><p>Google Earth Engine, Sentinel-1 SAR, Sentinel-2, Landsat, STAC, CFAR detection, spectral indices</p></div>
+      <div><h3>Machine learning</h3><p>PyTorch, YOLO and Ultralytics, object detection, model validation, labeling workflows</p></div>
+      <div><h3>Geospatial &amp; data</h3><p>Python, R, SQL, ArcGIS Pro, ArcGIS Online, GeoPandas, Rasterio, GDAL, OpenStreetMap</p></div>
+      <div><h3>Communication</h3><p>Interactive maps and story maps (Leaflet, R Shiny), dashboards (Tableau, ArcGIS), reports for non-technical audiences</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="about">
+      <p>I like problems where the obvious data doesn't exist. In those cases the work is finding a
+        source that can stand in for it and showing how far its numbers can be trusted.</p>
+      <p>I'm finishing an M.S. in Geography and the Environment at George Washington University
+        (Fall 2026), where I'm a graduate researcher on a team that uses satellite imagery and trade
+        data in Google Earth Engine and Python to predict agricultural prices in Haiti. Before that I
+        mapped oil and gas infrastructure in China as a methane mapping intern at the Environmental
+        Defense Fund.</p>
+      <p>Earlier, I was a data analyst at the U.S. General Services Administration, building national
+        dashboards and maps of federal real property disposals. I was also a research coordinator at the
+        Boston Planning &amp; Development Agency, where I built an interactive demographic map of Boston
+        in R Shiny and Leaflet. I started as an AmeriCorps VISTA with the Center on Rural Innovation. I
+        hold a B.A. in Computer Science and Chinese from Middlebury College.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="about">I'm looking for roles in geospatial data science and remote sensing. I'm based in Washington, DC.</p>
+    <div class="btns">
+      <a class="btn primary" id="email" href="#contact">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/mike-chirico/">LinkedIn</a>
+      <a class="btn" href="Michael_Chirico_Resume.pdf">Résumé (PDF)</a>
+      <a class="btn" href="https://github.com/MikeChirico">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Mike Chirico · Built with plain HTML, hosted on GitHub Pages.</footer>
+</div>
+<script>
+  // Build the address at runtime so it never appears in the HTML for scrapers to harvest.
+  (function () {
+    var user = ["mike", "chirico", "97"].join("");
+    var domain = ["gmail", "com"].join(".");
+    var addr = user + "@" + domain;
+    var link = document.getElementById("email");
+    link.href = "mailto:" + addr;
+    link.textContent = addr;
+  })();
+</script>
+</body>
+</html>
