@@ -63,10 +63,6 @@
     overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
   }
   .card img { width: 100%; aspect-ratio: 40 / 21; object-fit: cover; display: block; background: var(--line); }
-  .card .noimg {
-    aspect-ratio: 40 / 21; display: grid; place-items: center; font-size: 3.5rem;
-    background: var(--tag-bg); color: var(--accent);
-  }
   .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
   .card h3 { margin: 0 0 4px; font-size: 1.15rem; }
   .card .meta { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
@@ -165,18 +161,6 @@
         </div>
       </article>
 
-      <article class="card">
-        <div class="noimg" aria-hidden="true">♞</div>
-        <div class="body">
-          <h3>Chess Trainer</h3>
-          <p class="meta">Personal project · Flask web app</p>
-          <p>Pulls a player's chess.com games and analyses every move with Stockfish. It compares the
-            player's skill areas to opponents of the same rating, using a regression to adjust for
-            rating gaps, and builds a training routine around the weakest areas.</p>
-          <ul class="tags"><li>Flask</li><li>JavaScript</li><li>Stockfish</li><li>Statistics</li></ul>
-          <div class="links"><span>Code available on request</span></div>
-        </div>
-      </article>
 
     </div>
   </section>
